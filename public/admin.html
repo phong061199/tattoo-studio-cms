@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - Tattoo Thiên Minh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <h2>TATTOO STUDIO ADMIN</h2>
+      <p class="login-sub">Đăng nhập để quản trị nội dung & lịch hẹn</p>
+      <form id="login-form">
+        <div class="fg">
+          <label>Tên đăng nhập</label>
+          <input type="text" id="login-user" value="admin" required />
+        </div>
+        <div class="fg">
+          <label>Mật khẩu</label>
+          <input type="password" id="login-pass" value="admin123" required />
+        </div>
+        <button type="submit" class="btn-primary w-full">Đăng nhập</button>
+        <p id="login-err" class="err-msg"></p>
+      </form>
+      <a href="/" class="back-site-link">← Quay lại trang chủ</a>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="admin-app" class="admin-layout" style="display:none;">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span>TATTOO ADMIN</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="snav-btn active" data-tab="dashboard"><i class="fa-solid fa-gauge"></i> Tổng quan</button>
+        <button class="snav-btn" data-tab="bookings"><i class="fa-solid fa-calendar-check"></i> Đặt lịch hẹn</button>
+        <button class="snav-btn" data-tab="settings"><i class="fa-solid fa-sliders"></i> Cấu hình & Hero</button>
+        <button class="snav-btn" data-tab="services"><i class="fa-solid fa-wand-magic-sparkles"></i> Dịch vụ</button>
+        <button class="snav-btn" data-tab="gallery"><i class="fa-solid fa-images"></i> Tác phẩm (Gallery)</button>
+        <button class="snav-btn" data-tab="artists"><i class="fa-solid fa-users"></i> Nghệ sĩ (Artists)</button>
+        <button class="snav-btn" data-tab="news"><i class="fa-solid fa-newspaper"></i> Tin tức</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" class="btn-outline"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem Website</a>
+        <button id="logout-btn" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h1 id="page-title">Tổng quan</h1>
+        <div class="admin-user"><i class="fa-solid fa-user-shield"></i> Quản trị viên</div>
+      </header>
+
+      <div id="toast" class="toast"></div>
+
+      <!-- Tab: Dashboard -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="card mt-20">
+          <h3>Lịch hẹn gần đây</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Khách hàng</th><th>SĐT</th><th>Dịch vụ</th><th>Artist</th><th>Ngày giờ</th><th>Trạng thái</th></tr>
+              </thead>
+              <tbody id="recent-bookings-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Bookings -->
+      <section id="tab-bookings" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>Danh sách đặt lịch hẹn</h3>
+            <select id="booking-filter" class="filter-select">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="pending">Chờ xác nhận</option>
+              <option value="confirmed">Đã xác nhận</option>
+              <option value="completed">Hoàn thành</option>
+              <option value="cancelled">Đã hủy</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Khách hàng</th><th>SĐT</th><th>Dịch vụ</th><th>Artist</th><th>Ngày / Giờ</th><th>Ghi chú</th><th>Trạng thái</th><th>Hành động</th></tr>
+              </thead>
+              <tbody id="bookings-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Settings -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="card">
+          <h3>Cấu hình Studio & Hero Banner</h3>
+          <form id="settings-form" class="form-grid">
+            <div class="fg"><label>Tên Studio</label><input type="text" id="set-studioName" /></div>
+            <div class="fg"><label>Hotline (Header)</label><input type="text" id="set-hotline" /></div>
+            <div class="fg"><label>Giờ làm việc (Header)</label><input type="text" id="set-workingHours" /></div>
+            <div class="fg"><label>SĐT Footer</label><input type="text" id="set-footerPhone" /></div>
+            <div class="fg full"><label>Địa chỉ</label><input type="text" id="set-address" /></div>
+            <div class="fg full"><label>Tiêu đề Hero</label><input type="text" id="set-heroTitle" /></div>
+            <div class="fg"><label>Hero Subtitle 1</label><input type="text" id="set-heroSub1" /></div>
+            <div class="fg"><label>Hero Subtitle 2</label><input type="text" id="set-heroSub2" /></div>
+            <div class="fg"><label>Khuyến mãi (Text)</label><input type="text" id="set-promoText" /></div>
+            <div class="fg"><label>Khuyến mãi (% nổi bật)</label><input type="text" id="set-promoHighlight" /></div>
+            <div class="fg full"><button type="submit" class="btn-primary">Lưu cấu hình</button></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Tab: Services -->
+      <section id="tab-services" class="tab-panel">
+        <div class="card mb-20">
+          <h3>Thêm dịch vụ mới</h3>
+          <form id="add-service-form" class="inline-form">
+            <input type="text" name="title" placeholder="Tên dịch vụ / bài viết..." required />
+            <input type="text" name="category" placeholder="Danh mục (vd: Nhật cổ)" required />
+            <input type="file" name="imageFile" accept="image/*" />
+            <button type="submit" class="btn-primary">+ Thêm</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Danh sách dịch vụ</h3>
+          <div class="items-grid" id="admin-services-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Gallery -->
+      <section id="tab-gallery" class="tab-panel">
+        <div class="card mb-20">
+          <h3>Thêm tác phẩm vào Gallery</h3>
+          <form id="add-gallery-form" class="inline-form">
+            <input type="text" name="title" placeholder="Tên tác phẩm..." required />
+            <select name="category">
+              <option value="HÌNH XĂM 3D">HÌNH XĂM 3D</option>
+              <option value="HÌNH XĂM CHÂN DUNG">HÌNH XĂM CHÂN DUNG</option>
+              <option value="HÌNH XĂM MINI">HÌNH XĂM MINI</option>
+              <option value="HÌNH XĂM TẢ THỰC">HÌNH XĂM TẢ THỰC</option>
+              <option value="HÌNH XĂM CHE THẸO">HÌNH XĂM CHE THẸO</option>
+            </select>
+            <input type="file" name="imageFile" accept="image/*" />
+            <button type="submit" class="btn-primary">+ Thêm</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Danh sách tác phẩm</h3>
+          <div class="items-grid" id="admin-gallery-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Artists -->
+      <section id="tab-artists" class="tab-panel">
+        <div class="card mb-20">
+          <h3>Thêm Nghệ sĩ (Artist)</h3>
+          <form id="add-artist-form" class="inline-form">
+            <input type="text" name="name" placeholder="Tên Artist..." required />
+            <input type="text" name="specialty" placeholder="Chuyên môn..." required />
+            <input type="text" name="phone" placeholder="Số điện thoại..." required />
+            <input type="file" name="imageFile" accept="image/*" />
+            <button type="submit" class="btn-primary">+ Thêm</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Danh sách Nghệ sĩ</h3>
+          <div class="items-grid" id="admin-artists-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab: News -->
+      <section id="tab-news" class="tab-panel">
+        <div class="card mb-20">
+          <h3>Thêm bài viết Tin tức</h3>
+          <form id="add-news-form" class="inline-form">
+            <input type="text" name="title" placeholder="Tiêu đề bài viết..." required />
+            <input type="text" name="excerpt" placeholder="Mô tả ngắn..." required />
+            <input type="file" name="imageFile" accept="image/*" />
+            <button type="submit" class="btn-primary">+ Đăng bài</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Danh sách Tin tức</h3>
+          <div class="items-grid" id="admin-news-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tattoo Thiên Minh - Xăm Hình Nghệ Thuật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="tophead">
+      <div class="container tophead-inner">
+        <span><i class="fa-regular fa-clock"></i> Thời gian làm việc: <strong id="top-hours">Từ 9h00 đến 22h00</strong></span>
+        <span class="sep">|</span>
+        <span><i class="fa-solid fa-phone"></i> Hotline: <a href="tel:0123456789" id="top-hotline">0123 456 789</a></span>
+      </div>
+    </div>
+    <div class="mid-header">
+      <div class="container nav-inner">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="main-nav" id="main-nav">
+          <a href="#hero" class="active">Trang chủ</a>
+          <a href="#about">Về chúng tôi</a>
+          <a href="#gallery">Tác phẩm <i class="fa-solid fa-chevron-down"></i></a>
+          <a href="#booking" class="open-booking">Đặt lịch hẹn</a>
+          <a href="#news">Tin tức</a>
+          <a href="#footer">Liên hệ</a>
+          <a href="/admin" class="nav-admin-link"><i class="fa-solid fa-user-shield"></i> Admin</a>
+        </nav>
+        <button class="header-search-btn" id="search-open-btn" aria-label="Tìm kiếm">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Hero Banner -->
+  <section id="hero" class="section_slider">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <img src="/images/01-hero/logo-tattoo-studio-3x2.png" alt="Tattoo Studio Logo" class="hero-logo" id="hero-logo" />
+      <h1 class="hero-title" id="hero-title">XĂM HÌNH NGHỆ THUẬT</h1>
+      <p class="hero-subtitle" id="hero-sub1">Để hình xăm đến gần hơn với cuộc sống</p>
+      <p class="hero-subtitle" id="hero-sub2">Ghi dấu kỷ niệm đẹp, dấu ấn khó phai trong cuộc đời</p>
+      <button class="btn-orange btn-booking open-booking" id="hero-cta">Đặt lịch ngay</button>
+    </div>
+  </section>
+
+  <!-- Section 2: Welcome / About Studio -->
+  <section id="about" class="section_welcome">
+    <div class="welcome-left">
+      <img src="/images/02-about/about-tattoo-machine-1x1.png" alt="Tattoo Machine" id="about-img" />
+    </div>
+    <div class="welcome-right">
+      <div class="welcome-inner">
+        <p class="welcome-kicker" id="about-kicker">Chào mừng đến với studio</p>
+        <h2 class="welcome-title" id="about-title">TATTOO THIEN MINH</h2>
+        <blockquote class="welcome-quote" id="about-quote">
+          "Hình xăm mang theo câu chuyện riêng về cuộc đời của mỗi khách hàng, và tôi kể lại nó bằng linh hồn mình qua những mũi kim." - Artist Thiên Minh
+        </blockquote>
+        <p class="welcome-text" id="about-p1"></p>
+        <p class="welcome-text" id="about-p2"></p>
+        <a href="#services" class="btn-orange btn-readmore" id="about-cta">Tìm hiểu thêm</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Services Provided -->
+  <section id="services" class="section_provided">
+    <div class="container">
+      <div class="section-header light">
+        <h2>DỊCH VỤ CUNG CẤP</h2>
+        <div class="diamond-divider"><span>◆</span><span>◆</span><span>◆</span></div>
+        <p class="section-desc">
+          Thợ tay nghề cao trên mười năm kinh nghiệm, có giấy phép hành nghề. Trang thiết bị vô cùng hiện đại. Địa chỉ xăm uy tín trên 10 năm kinh nghiệm. Được bảo hành trọn đời, giá xăm tốt nhất tại TPHCM.
+        </p>
+      </div>
+      <div class="grid-4" id="services-grid"></div>
+      <div class="text-center mt-40">
+        <a href="#gallery" class="btn-orange">Xem thêm</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Portfolio Gallery Tabs -->
+  <section id="gallery" class="section_tab_blog">
+    <div class="container">
+      <div class="section-header dark">
+        <h2>TÁC PHẨM TATTOO THIÊN MINH</h2>
+        <div class="diamond-divider"><span>◆</span><span>◆</span><span>◆</span></div>
+        <p class="section-desc">Đây là Album do các Artist của Tattoo Thiên Minh thực hiện</p>
+      </div>
+      <div class="gallery-tabs" id="gallery-tabs">
+        <button class="tab-btn active" data-cat="ALL">TẤT CẢ</button>
+        <button class="tab-btn" data-cat="HÌNH XĂM 3D">HÌNH XĂM 3D</button>
+        <button class="tab-btn" data-cat="HÌNH XĂM CHÂN DUNG">HÌNH XĂM CHÂN DUNG</button>
+        <button class="tab-btn" data-cat="HÌNH XĂM MINI">HÌNH XĂM MINI</button>
+        <button class="tab-btn" data-cat="HÌNH XĂM TẢ THỰC">HÌNH XĂM TẢ THỰC</button>
+        <button class="tab-btn" data-cat="HÌNH XĂM CHE THẸO">HÌNH XĂM CHE THẸO</button>
+      </div>
+      <div class="grid-3 gallery-grid" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- Section 5: Service Pricing -->
+  <section id="pricing" class="section_service">
+    <div class="container">
+      <div class="section-header dark">
+        <h2>BÁO GIÁ DỊCH VỤ</h2>
+        <div class="diamond-divider"><span>◆</span><span>◆</span><span>◆</span></div>
+        <p class="section-desc">
+          Để giúp khách hàng dễ hình dung về mức giá của từng loại hình xăm, Tattoo Thiên Minh sẽ đưa ra 3 mức độ: LEVEL 1, LEVEL 2, LEVEL 3 tương ứng với sự tăng dần về độ khó, độ chi tiết, và thời gian thực hiện
+        </p>
+      </div>
+      <div class="grid-3 pricing-grid" id="pricing-grid"></div>
+    </div>
+  </section>
+
+  <!-- Section 6: Featured Works -->
+  <section id="featured" class="section_feature">
+    <div class="container">
+      <div class="section-header light">
+        <h2>TÁC PHẨM NỔI BẬT</h2>
+        <div class="diamond-divider"><span>◆</span><span>◆</span><span>◆</span></div>
+      </div>
+      <div class="grid-4" id="featured-grid"></div>
+      <div class="text-center mt-40">
+        <a href="#gallery" class="btn-orange">Xem thêm</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Promotional Banner -->
+  <section class="section_promotion" id="promo-section">
+    <div class="promo-overlay"></div>
+    <div class="container promo-inner">
+      <h2 class="promo-text" id="promo-text">
+        KHUYẾN MÃI LÊN TỚI <span class="text-orange">30%</span> MÙA ĐÔNG
+      </h2>
+      <button class="btn-orange open-booking" id="promo-cta">Đặt lịch ngay</button>
+    </div>
+  </section>
+
+  <!-- Section 8: Artists Team -->
+  <section id="artists" class="section_artist">
+    <div class="container">
+      <div class="section-header light">
+        <h2>ARTISTS</h2>
+        <div class="diamond-divider"><span>◆</span><span>◆</span><span>◆</span></div>
+        <p class="section-desc">Những Artist được đào tạo bài bản, kinh nghiệm nghề lâu năm uy tín trong ngành xăm</p>
+      </div>
+      <div class="grid-3 artists-grid" id="artists-grid"></div>
+    </div>
+  </section>
+
+  <!-- Section 9: Workflow -->
+  <section id="workflow" class="section_step">
+    <div class="container">
+      <div class="section-header dark">
+        <h2>QUY TRÌNH LÀM VIỆC</h2>
+        <div class="diamond-divider"><span>◆</span><span>◆</span><span>◆</span></div>
+        <p class="section-desc">
+          Quy trình xăm hình chuyên nghiệp, chuẩn y khoa tại Tattoo Thiên Minh đảm bảo mang lại sự an tâm tuyệt đối cho khách hàng.
+        </p>
+      </div>
+      <div class="steps-row">
+        <div class="step-item">
+          <div class="step-diamond s1"><span><i class="fa-regular fa-lightbulb"></i></span></div>
+          <h4>Ý TƯỞNG</h4>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item">
+          <div class="step-diamond s2"><span><i class="fa-solid fa-paintbrush"></i></span></div>
+          <h4>THIẾT KẾ</h4>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item">
+          <div class="step-diamond s3"><span><i class="fa-solid fa-dollar-sign"></i></span></div>
+          <h4>BÁO GIÁ</h4>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item">
+          <div class="step-diamond s4"><span><i class="fa-solid fa-pen-nib"></i></span></div>
+          <h4>XĂM HÌNH</h4>
+        </div>
+      </div>
+      <div class="text-center mt-40">
+        <button class="btn-orange open-booking">Đặt lịch ngay</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 10: Customer Reviews -->
+  <section id="reviews" class="section_review">
+    <div class="review-overlay"></div>
+    <div class="container review-inner">
+      <div class="quote-mark">“</div>
+      <p class="review-quote" id="review-quote"></p>
+      <h4 class="review-author" id="review-author"></h4>
+      <div class="review-controls">
+        <button class="rev-arrow" id="rev-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="review-avatars" id="review-avatars"></div>
+        <button class="rev-arrow" id="rev-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 11: News / Blog -->
+  <section id="news" class="section_blog">
+    <div class="container">
+      <div class="section-header dark">
+        <h2>TIN TỨC</h2>
+        <div class="diamond-divider"><span>◆</span><span>◆</span><span>◆</span></div>
+      </div>
+      <div class="grid-3 news-grid" id="news-grid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <img src="/images/01-hero/logo-tattoo-studio-3x2.png" alt="Logo" class="footer-logo" />
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> <span id="footer-address">Tầng 6 toà nhà Ladeco, 266 Đội Cấn, phường Liễu Giai, Hà Nội</span></li>
+          <li><i class="fa-regular fa-clock"></i> <span id="footer-hours">Giờ làm việc: Từ 9:00 đến 22:00 các ngày trong tuần từ Thứ 2 đến Chủ nhật</span></li>
+          <li><i class="fa-solid fa-phone"></i> <a href="tel:18006750" class="footer-phone" id="footer-phone">1800 6750</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>VỀ CHÚNG TÔI</h3>
+        <ul class="footer-links">
+          <li><a href="#hero">Trang chủ</a></li>
+          <li><a href="#about">Về chúng tôi</a></li>
+          <li><a href="#gallery">Tác phẩm</a></li>
+          <li><a href="#booking" class="open-booking">Đặt lịch hẹn</a></li>
+          <li><a href="#news">Tin tức</a></li>
+          <li><a href="#footer">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>HỖ TRỢ KHÁCH HÀNG</h3>
+        <ul class="footer-links">
+          <li><a href="#hero">Trang chủ</a></li>
+          <li><a href="#about">Về chúng tôi</a></li>
+          <li><a href="#gallery">Tác phẩm</a></li>
+          <li><a href="#booking" class="open-booking">Đặt lịch hẹn</a></li>
+          <li><a href="#news">Tin tức</a></li>
+          <li><a href="#footer">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>DỊCH VỤ</h3>
+        <ul class="footer-links">
+          <li><a href="#hero">Trang chủ</a></li>
+          <li><a href="#about">Về chúng tôi</a></li>
+          <li><a href="#gallery">Tác phẩm</a></li>
+          <li><a href="#booking" class="open-booking">Đặt lịch hẹn</a></li>
+          <li><a href="#news">Tin tức</a></li>
+          <li><a href="#footer">Liên hệ</a></li>
+        </ul>
+        <div class="footer-socials">
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" id="footer-copyright">
+        © Bản quyền thuộc về Cafein Team | Website bán hàng thiết kế bởi Sapo
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" id="back-to-top" aria-label="Lên đầu trang">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="booking-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="booking-close">&times;</button>
+      <h3>ĐẶT LỊCH HẸN XĂM HÌNH</h3>
+      <p class="modal-sub">Điền thông tin để được Artist tư vấn và giữ lịch sớm nhất</p>
+      <form id="booking-form">
+        <div class="form-group">
+          <label>Họ và tên *</label>
+          <input type="text" name="customerName" required placeholder="Nguyễn Văn A" />
+        </div>
+        <div class="form-group">
+          <label>Số điện thoại *</label>
+          <input type="tel" name="phone" required placeholder="0901 234 567" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Dịch vụ quan tâm</label>
+            <select name="service" id="booking-service-select">
+              <option value="HÌNH XĂM PHONG THỦY">HÌNH XĂM PHONG THỦY</option>
+              <option value="HÌNH XĂM CHÂN DUNG">HÌNH XĂM CHÂN DUNG</option>
+              <option value="HÌNH XĂM CHE THẸO">HÌNH XĂM CHE THẸO</option>
+              <option value="HÌNH XĂM 3D">HÌNH XĂM 3D</option>
+              <option value="HÌNH XĂM MINI">HÌNH XĂM MINI</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Chọn Artist</label>
+            <select name="artist" id="booking-artist-select">
+              <option value="Bất kỳ Artist nào">Bất kỳ Artist nào</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ngày hẹn</label>
+            <input type="date" name="date" />
+          </div>
+          <div class="form-group">
+            <label>Giờ hẹn</label>
+            <input type="time" name="time" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Ghi chú / Ý tưởng hình xăm</label>
+          <textarea name="note" rows="3" placeholder="Mô tả vị trí, kích thước hoặc ý tưởng..."></textarea>
+        </div>
+        <button type="submit" class="btn-orange w-full">Xác nhận đặt lịch</button>
+      </form>
+      <div id="booking-msg" class="booking-msg"></div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="search-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="search-close">&times;</button>
+      <h3>TÌM KIẾM TÁC PHẨM & TIN TỨC</h3>
+      <input type="text" id="search-input" class="search-input" placeholder="Nhập từ khóa (ví dụ: rồng, 3D, phong thủy...)" />
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
